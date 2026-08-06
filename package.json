@@ -1,26 +1,29 @@
-﻿{
-    "version":  "1.0.0",
-    "license":  "MIT",
-    "keywords":  [
-                     "affiliate",
-                     "marketing",
-                     "automation",
-                     "passive-income",
-                     "seo"
-                 ],
-    "scripts":  {
-                    "build":  "node src/index.js build",
-                    "track":  "node src/index.js track",
-                    "full":  "node src/index.js full",
-                    "start":  "node src/service.js",
-                    "post":  "node src/index.js post",
-                    "generate":  "node src/index.js generate",
-                    "service":  "node src/service.js",
-                    "status":  "node src/status.js",
-                    "dev":  "node scripts/server.js"
-                },
-    "name":  "affiliate-automation",
-    "description":  "Automated Affiliate Marketing System - Passive Income Engine",
-    "author":  "Agnes AI",
-    "main":  "src/index.js"
+{
+    "version": "1.0.0",
+    "license": "MIT",
+    "keywords": [
+        "affiliate",
+        "marketing",
+        "automation",
+        "passive-income",
+        "seo"
+    ],
+    "scripts": {
+        "build": "node src/index.js build",
+        "track": "node src/index.js track",
+        "full": "node src/index.js full",
+        "start": "node src/service.js",
+        "post": "node src/index.js post",
+        "generate": "node src/index.js generate",
+        "service": "node src/service.js",
+        "status": "node src/status.js",
+        "dev": "node scripts/server.js"
+    },
+    "name": "affiliate-automation",
+    "description": "Automated Affiliate Marketing System - Passive Income Engine",
+    "author": "Agnes AI",
+    "main": "src/index.js",
+    "dependencies": {
+        "playwright": "^1.62.1"
+    }
 }
