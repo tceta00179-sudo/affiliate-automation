@@ -1,0 +1,44 @@
+/* Affiliate Site CSS */
+:root { --primary: #667eea; --accent: #ff6b6b; --warning: #ffc107; --text: #333; --bg: #f8f9fa; --white: #fff; --shadow: 0 2px 10px rgba(0,0,0,0.05); --radius: 12px; --radius-sm: 8px; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.8; color: var(--text); background: var(--bg); }
+.container { max-width: 900px; margin: 0 auto; padding: 20px; }
+.header { background: linear-gradient(135deg, var(--primary) 0%, #764ba2 100%); color: var(--white); padding: 40px 20px; text-align: center; }
+.header h1 { font-size: 2.2em; margin-bottom: 10px; }
+.category-tag { display: inline-block; background: rgba(255,255,255,0.2); padding: 5px 15px; border-radius: 20px; }
+.content { background: var(--white); margin: 20px auto; padding: 40px; border-radius: var(--radius); box-shadow: var(--shadow); }
+.product-image { width: 100%; max-width: 400px; height: 300px; object-fit: cover; border-radius: var(--radius-sm); margin: 20px 0; }
+.price-box { background: #fff3cd; border-left: 4px solid var(--warning); padding: 20px; margin: 20px 0; border-radius: var(--radius-sm); }
+.price { font-size: 2em; color: #d35400; font-weight: bold; }
+.rating { color: var(--warning); font-size: 1.2em; margin: 10px 0; }
+.cta-button { display: block; width: 100%; padding: 18px; background: linear-gradient(135deg, var(--accent), #ee5a24); color: var(--white); text-align: center; text-decoration: none; border-radius: var(--radius-sm); font-size: 1.2em; font-weight: bold; margin: 20px 0; transition: all 0.2s; }
+.cta-button:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(238,90,36,0.3); }
+.pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 30px 0; }
+.pros { background: #d4edda; border-left: 4px solid #28a745; padding: 20px; border-radius: var(--radius-sm); }
+.cons { background: #f8d7da; border-left: 4px solid #dc3545; padding: 20px; border-radius: var(--radius-sm); }
+.pros h3, .cons h3 { margin-bottom: 15px; }
+.features { background: #e7f3ff; padding: 20px; border-radius: var(--radius-sm); margin: 20px 0; }
+.features h3 { margin-bottom: 15px; }
+.features ul { list-style: none; padding-left: 0; }
+.features li { padding: 8px 0; border-bottom: 1px solid #bee5eb; }
+.disclaimer { background: var(--bg); padding: 15px; border-radius: var(--radius-sm); font-size: 0.85em; color: #666; margin-top: 30px; text-align: center; }
+.footer { text-align: center; padding: 40px 20px; color: #666; }
+.footer a { color: var(--primary); }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+th, td { padding: 15px; text-align: left; border-bottom: 1px solid #dee2e6; }
+th { background: var(--bg); font-weight: 600; }
+tr:hover { background: var(--bg); }
+.buy-btn { display: inline-block; padding: 8px 20px; background: var(--accent); color: var(--white); text-decoration: none; border-radius: 5px; }
+.rank-badge { display: inline-block; width: 30px; height: 30px; background: var(--warning); color: #333; border-radius: 50%; text-align: center; line-height: 30px; font-weight: bold; margin-right: 10px; }
+.category-grid { display: flex; flex-wrap: wrap; gap: 15px; }
+.category-link { display: inline-block; padding: 12px 24px; background: var(--white); border-radius: var(--radius-sm); text-decoration: none; color: var(--primary); font-weight: 600; box-shadow: var(--shadow); }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+.product-card { background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.product-card:hover { transform: translateY(-5px); }
+.product-card a { display: block; padding: 20px; text-decoration: none; color: #333; }
+.product-card img { width: 100%; height: 180px; object-fit: cover; }
+.product-card h3 { font-size: 1em; margin: 10px 0; }
+.product-card .price { font-size: 1.3em; }
+.about { background: var(--white); padding: 30px; border-radius: var(--radius); margin: 30px 0; }
+.about p { color: #666; }
+@media (max-width: 600px) { .pros-cons { grid-template-columns: 1fr; } .content { padding: 20px; } .product-grid { grid-template-columns: 1fr; } .header h1 { font-size: 1.5em; } }

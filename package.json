@@ -1,0 +1,26 @@
+﻿{
+    "version":  "1.0.0",
+    "license":  "MIT",
+    "keywords":  [
+                     "affiliate",
+                     "marketing",
+                     "automation",
+                     "product-reviews",
+                     "seo"
+                 ],
+    "scripts":  {
+                    "build":  "node src/index.js build",
+                    "track":  "node src/index.js track",
+                    "full":  "npm run generate \u0026\u0026 npm run build \u0026\u0026 npm run post \u0026\u0026 npm run track",
+                    "start":  "node src/index.js",
+                    "crawl":  "node src/index.js crawl",
+                    "post":  "node src/index.js post",
+                    "generate":  "node src/index.js generate",
+                    "status":  "node src/index.js status",
+                    "dev":  "node scripts/server.js"
+                },
+    "name":  "affiliate-automation",
+    "description":  "Automated Affiliate Marketing System - Content Generation, Site Building, Social Media Posting",
+    "author":  "Agnes AI",
+    "main":  "src/index.js"
+}
