@@ -1,8 +1,8 @@
-ï»¿const { spawn } = require('child_process');
+const { spawn } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 
-const PROJECT_DIR = 'C:/Users/user/Documents/ChatGPT/é–‹ç™¼ç”¨/affiliate-automation';
+const PROJECT_DIR = 'C:/Users/user/Documents/ChatGPT/¦æ¾PÁp·ù2/affiliate-automation';
 const LOG_FILE = path.join(PROJECT_DIR, 'data', 'automation.log');
 const NODE_BIN = 'C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe';
 const SCRIPT = path.join(PROJECT_DIR, 'src', 'index.js');

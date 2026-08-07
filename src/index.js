@@ -1,8 +1,8 @@
-const fs = require('fs');
+﻿const fs = require('fs');
 const path = require('path');
 
 const CONFIG = {
-  site: { name: '精選好物評測', domain: 'yoursite.com', description: '專業產品評測與推薦', language: 'zh-TW', currency: 'TWD' },
+  site: { name: '精選好物評測', domain: 'yoursite.com', description: '專業產品評測推薦', language: 'zh-TW', currency: 'TWD' },
   affiliate: { programs: ['amazon', 'sharesale', 'cj'], primary: 'amazon', tag: 'YOURAFFILIATEID-20' },
   schedule: { contentPerDay: 3, socialPostsPerDay: 5, crawlInterval: 'daily', buildInterval: 'daily' },
   seo: { enableSitemap: true, enableRSS: true, enableSchema: true }

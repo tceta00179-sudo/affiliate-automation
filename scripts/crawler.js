@@ -1,6 +1,6 @@
 // =====================================================
-// 產品爬蟲模組
-// 從 Amazon、ShareASale、CJ 等平台抓取產品數據
+// ?��??�蟲模�?
+// �?Amazon?�ShareASale?�CJ 等平?��??�產?�數??
 // =====================================================
 
 const https = require('https');
@@ -12,7 +12,7 @@ const DATA_DIR = path.join(__dirname, '..', 'data');
 const PRODUCTS_FILE = path.join(DATA_DIR, 'products.js');
 const CACHE_FILE = path.join(DATA_DIR, 'product-cache.json');
 
-// 模擬 API 數據（實際部署時替換為真實 API）
+// 模擬 API ?��?（實?�部署�??��??��?�?API�?
 const MOCK_PRODUCT_API = {
   amazon: {
     endpoint: 'https://webscraper.io/test-sites/e-commerce/airpods',
@@ -24,12 +24,12 @@ const MOCK_PRODUCT_API = {
   }
 };
 
-// 爬取並更新產品數據
+// ?��?並更?�產?�數??
 async function crawlProducts(products, categories) {
   console.log('=== Starting Product Crawl ===');
   console.log(\Found \ products to process\);
   
-  // 載入緩存
+  // 載入緩�?
   let cache = {};
   try {
     const cached = fs.readFileSync(CACHE_FILE, 'utf-8');
@@ -39,7 +39,7 @@ async function crawlProducts(products, categories) {
     console.log('No cache found, starting fresh');
   }
   
-  // 對每個產品執行爬取
+  // 對�??�產?�執行爬??
   const crawledProducts = [];
   for (const product of products) {
     try {
@@ -47,17 +47,17 @@ async function crawlProducts(products, categories) {
       if (crawled) {
         crawledProducts.push(crawled);
         console.log(\  [OK] Crawled: \);
-        // 模擬延遲避免請求頻繁
+        // 模擬延遲?��?請�??��?
         await sleep(500);
       }
     } catch (e) {
       console.log(\  [SKIP] \: \);
-      // 使用現有數據
+      // 使用?��??��?
       crawledProducts.push(product);
     }
   }
   
-  // 更新緩存
+  // ?�新緩�?
   for (const p of crawledProducts) {
     cache[p.id] = {
       ...p,
@@ -71,59 +71,59 @@ async function crawlProducts(products, categories) {
   return crawledProducts;
 }
 
-// 單個產品爬取（模擬 - 實際替換為真實 API 呼叫）
+// ?�個產?�爬?��?模擬 - 實�??��??��?�?API ?�叫�?
 async function crawlProduct(product, categories) {
   const category = categories.find(c => c.id === product.category);
   if (!category) return product;
   
-  // 更新佣金率
+  // ?�新�????
   const updatedProduct = { ...product };
   updatedProduct.commissionRate = category.commission[product.affiliateProgram] || 5;
   updatedProduct.lastUpdated = new Date().toISOString();
   
-  // 生成 SEO 標籤
+  // ?��? SEO 標籤
   updatedProduct.seoTags = generateSeoTags(updatedProduct, category);
   
   return updatedProduct;
 }
 
-// 生成 SEO 標籤
+// ?��? SEO 標籤
 function generateSeoTags(product, category) {
   const baseTags = product.keywords || [];
   const categoryTags = category.keywords || [];
-  const priceTag = \價格\;
-  const ratingTag = \.\分評測\;
+  const priceTag = \?�格\;
+  const ratingTag = \.\?��?測\;
   
   return [...new Set([
     ...baseTags,
     ...categoryTags.slice(0, 3),
     priceTag,
     ratingTag,
-    '推薦',
+    '?�薦',
     '評測',
-    '開箱文'
+    '?�箱??
   ])].slice(0, 10);
 }
 
-// 從 Amazon Affiliate API 抓取（實際部署用）
+// �?Amazon Affiliate API ?��?（實?�部署用�?
 async function fetchFromAmazon(tag) {
-  // 實際 API 端點（需要 Amazon Product Advertising API）
+  // 實�? API 端�?（�?�?Amazon Product Advertising API�?
   // const endpoint = \https://webscraper.io/test-sites/e-commerce\;
-  return null; // 返回 null 表示使用模擬數據
+  return null; // 返�? null 表示使用模擬?��?
 }
 
-// 從 ShareASale API 抓取
+// �?ShareASale API ?��?
 async function fetchFromShareASale(categoryId) {
-  // 實際 API 端點
+  // 實�? API 端�?
   return null;
 }
 
-// 工具函數：模擬延遲
+// 工具?�數：模?�延??
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-// 檢查並更新季節性產品
+// 檢查並更?�季節?�產??
 function updateSeasonality(products, categories) {
   const now = new Date();
   const month = now.getMonth() + 1;
@@ -136,7 +136,7 @@ function updateSeasonality(products, categories) {
     return {
       ...p,
       isSeasonal: isPeakSeason,
-      seasonalTag: isPeakSeason ? '季節熱銷' : ''
+      seasonalTag: isPeakSeason ? '�???�銷' : ''
     };
   });
 }

@@ -1,4 +1,4 @@
-ï»¿const fs = require('fs');
+const fs = require('fs');
 const path = require('path');
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 const DATA_DIR = path.join(__dirname, '..', 'data');
@@ -7,15 +7,15 @@ const TRACKING_FILE = path.join(DATA_DIR, 'analytics.json');
 
 const POST_TEMPLATES = {
   facebook: [
-    (p) => 'ðŸ“± ' + p.name + ' å®Œæ•´è©•æ¸¬å‡ºçˆï¼\n\n' + p.metaDescription + '\n\nâ­ ' + p.rating + ' åˆ† | ðŸ’° ' + p.price.toLocaleString('zh-TW') + ' å…ƒ\n\nðŸ‘‰ é»žæ“ŠæŸ¥çœ‹å®Œæ•´è©•æ¸¬ï¼šyoursite.com/pages/' + p.name.replace(/[^a-zA-Z0-9]/g,'-').toLowerCase() + '.html\n\n#è©•æ¸¬ #æŽ¨è–¦ #' + p.name.split(' ')[0],
-    (p) => 'æ­£åœ¨æ‰¾å¥½ç‰©å—Žï¼Ÿ\n\n' + p.name + ' æ˜¯ä½ ä¸å¯éŒ¯éŽçš„é¸æ“‡ï¼\n\nðŸŒŸ è©•åˆ†ï¼š' + p.rating + '/5\nðŸ’µ åƒ¹æ ¼ï¼š' + p.price.toLocaleString('zh-TW') + ' å…ƒ\n\nå„ªé»žï¼š' + p.pros.slice(0,3).join('ã€') + '\n\nðŸ”— å®Œæ•´è©•æ¸¬è¦‹é€£çµ\n\n#å¥½ç‰©æŽ¨è–¦ #' + p.category
+    (p) => '?? ' + p.name + ' §¹¾ãµû´ú¥XÄl¡I\n\n' + p.metaDescription + '\n\n? ' + p.rating + ' ¤À | ?? ' + p.price.toLocaleString('zh-TW') + ' ¤¸\n\n?? ÂIÀ»¬d¬Ý§¹¾ãµû´ú¡Gyoursite.com/pages/' + p.name.replace(/[^a-zA-Z0-9]/g,'-').toLowerCase() + '.html\n\n#µû´ú #±ÀÂË #' + p.name.split(' ')[0],
+    (p) => '¥¿¦b§ä¦nª«¶Ü¡H\n\n' + p.name + ' ¬O§A¤£¥i¿ù¹Lªº¿ï¾Ü¡I\n\n?? µû¤À¡G' + p.rating + '/5\n?? »ù®æ¡G' + p.price.toLocaleString('zh-TW') + ' ¤¸\n\nÀuÂI¡G' + p.pros.slice(0,3).join('¡B') + '\n\n?? §¹¾ãµû´ú¨£³sµ²\n\n#¦nª«±ÀÂË #' + p.category
   ],
   twitter: [
-    (p) => 'âš¡ ' + p.name + '\n\n' + p.rating + 'â­ | ' + p.price.toLocaleString('zh-TW') + ' å…ƒ\n\n' + p.metaDescription.substring(0, 80) + '...\n\n#è©•æ¸¬ #æŽ¨è–¦',
-    (p) => 'å‰›å‰›å®Œæˆ ' + p.name + ' çš„è©•æ¸¬\n\n' + p.pros[0] + ' æ˜¯æœ€è®“äººé©šè‰·çš„ç‰¹é»ž\n\nå®Œæ•´è©•æ¸¬ â†’\n\n#3C #è©•æ¸¬'
+    (p) => '? ' + p.name + '\n\n' + p.rating + '? | ' + p.price.toLocaleString('zh-TW') + ' ¤¸\n\n' + p.metaDescription.substring(0, 80) + '...\n\n#µû´ú #±ÀÂË',
+    (p) => '­è­è§¹¦¨ ' + p.name + ' ªºµû´ú\n\n' + p.pros[0] + ' ¬O³ÌÅý¤HÅåÆAªº¯SÂI\n\n§¹¾ãµû´ú ¡÷\n\n#3C #µû´ú'
   ],
   instagram: [
-    (p) => 'ðŸ“¦ é–‹ç®±è©•æ¸¬ï¼š' + p.name + '\n\nâ­ ' + p.rating + ' é¡†æ˜ŸæŽ¨è–¦\nðŸ’° ' + p.price.toLocaleString('zh-TW') + ' å…ƒ\n\n' + p.features.slice(0,3).map((f,i) => (i+1) + '. ' + f).join('\n') + '\n\nðŸ”— é€£çµåœ¨ bio\n\n#' + p.category + ' #é–‹ç®± #è©•æ¸¬ #æŽ¨è–¦ #å¥½ç‰©åˆ†äº« #' + p.name.split(' ')[0]
+    (p) => '?? ¶}½cµû´ú¡G' + p.name + '\n\n? ' + p.rating + ' Áû¬P±ÀÂË\n?? ' + p.price.toLocaleString('zh-TW') + ' ¤¸\n\n' + p.features.slice(0,3).map((f,i) => (i+1) + '. ' + f).join('\n') + '\n\n?? ³sµ²¦b bio\n\n#' + p.category + ' #¶}½c #µû´ú #±ÀÂË #¦nª«¤À¨É #' + p.name.split(' ')[0]
   ]
 };
 

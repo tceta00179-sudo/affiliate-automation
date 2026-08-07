@@ -1,8 +1,8 @@
-ï»¿const { chromium } = require('playwright');
+const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 
-const PROJECT = 'C:/Users/user/Documents/ChatGPT/é–‹ç™¼ç”¨/affiliate-automation';
+const PROJECT = 'C:/Users/user/Documents/ChatGPT/¦æ¾PÁp·ù2/affiliate-automation';
 const LOG_FILE = path.join(PROJECT, 'data', 'browser.log');
 
 function log(msg) {
@@ -58,7 +58,7 @@ async function main() {
     });
     
     log('Total links: ' + links.length);
-    links.filter(l => l.href.includes('assoc') || l.href.includes('tag') || l.text.includes('Link') || l.text.includes('é—œ')).slice(0, 10).forEach(l => {
+    links.filter(l => l.href.includes('assoc') || l.href.includes('tag') || l.text.includes('Link') || l.text.includes('Ãö')).slice(0, 10).forEach(l => {
       log('Link: ' + l.text + ' -> ' + l.href);
     });
     

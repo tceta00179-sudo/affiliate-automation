@@ -1,8 +1,8 @@
-ï»¿const { chromium } = require('playwright');
+const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 
-const PROJECT = 'C:/Users/user/Documents/ChatGPT/é–‹ç™¼ç”¨/affiliate-automation';
+const PROJECT = 'C:/Users/user/Documents/ChatGPT/¦æ¾PÁp·ù2/affiliate-automation';
 const LOG_FILE = path.join(PROJECT, 'data', 'browser.log');
 
 function log(msg) {

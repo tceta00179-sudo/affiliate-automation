@@ -1,4 +1,4 @@
-﻿const { chromium, firefox, webkit } = require('playwright');
+const { chromium, firefox, webkit } = require('playwright');
 const path = require('path');
 const fs = require('fs');
 

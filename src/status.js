@@ -1,6 +1,6 @@
-ï»¿const fs = require('fs');
+const fs = require('fs');
 const path = require('path');
-const PROJECT = 'C:/Users/user/Documents/ChatGPT/é–‹ç™¼ç”¨/affiliate-automation';
+const PROJECT = 'C:/Users/user/Documents/ChatGPT/¦æ¾PÁp·ù2/affiliate-automation';
 const LOG_FILE = path.join(PROJECT, 'data', 'automation.log');
 const ANALYTICS_FILE = path.join(PROJECT, 'data', 'analytics.json');
 const REPORTS_DIR = path.join(PROJECT, 'data', 'reports');

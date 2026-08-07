@@ -1,4 +1,4 @@
-﻿const fs = require('fs');
+const fs = require('fs');
 const path = require('path');
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 const PAGES_DIR = path.join(PUBLIC_DIR, 'pages');
