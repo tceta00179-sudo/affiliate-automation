@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 
-const PROJECT = 'C:/Users/user/Documents/ChatGPT/¦æ¾PÁp·ù2/affiliate-automation';
+const PROJECT = 'C:/Users/user/Documents/ChatGPT/è¡ŒéŠ·è¯ç›Ÿ2/affiliate-automation';
 const PRODUCTS_FILE = path.join(PROJECT, 'data', 'products.js');
 const LOG_FILE = path.join(PROJECT, 'data', 'browser.log');
 

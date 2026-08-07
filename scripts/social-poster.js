@@ -7,34 +7,15 @@ const TRACKING_FILE = path.join(DATA_DIR, 'analytics.json');
 
 const POST_TEMPLATES = {
   facebook: [
-    (p) => '?? ' + p.name + ' §¹¾ãµû´ú¥XÄl¡I\n\n' + p.metaDescription + '\n\n? ' + p.rating + ' ¤À | ?? ' + p.price.toLocaleString('zh-TW') + ' ¤¸\n\n?? ÂIÀ»¬d¬Ý§¹¾ãµû´ú¡Gyoursite.com/pages/' + p.name.replace(/[^a-zA-Z0-9]/g,'-').toLowerCase() + '.html\n\n#µû´ú #±ÀÂË #' + p.name.split(' ')[0],
-    (p) => '¥¿¦b§ä¦nª«¶Ü¡H\n\n' + p.name + ' ¬O§A¤£¥i¿ù¹Lªº¿ï¾Ü¡I\n\n?? µû¤À¡G' + p.rating + '/5\n?? »ù®æ¡G' + p.price.toLocaleString('zh-TW') + ' ¤¸\n\nÀuÂI¡G' + p.pros.slice(0,3).join('¡B') + '\n\n?? §¹¾ãµû´ú¨£³sµ²\n\n#¦nª«±ÀÂË #' + p.category
+    (p) => '?? ' + p.name + ' ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Xï¿½lï¿½I\n\n' + p.metaDescription + '\n\n? ' + p.rating + ' ï¿½ï¿½ | ?? ' + p.price.toLocaleString('zh-TW') + ' ï¿½ï¿½\n\n?? ï¿½Iï¿½ï¿½ï¿½dï¿½Ý§ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Gyoursite.com/pages/' + p.name.replace(/[^a-zA-Z0-9]/g,'-').toLowerCase() + '.html\n\n#ï¿½ï¿½ï¿½ï¿½ #ï¿½ï¿½ï¿½ï¿½ #' + p.name.split(' ')[0],
+    (p) => 'ï¿½ï¿½ï¿½bï¿½ï¿½nï¿½ï¿½ï¿½Ü¡H\n\n' + p.name + ' ï¿½Oï¿½Aï¿½ï¿½ï¿½iï¿½ï¿½ï¿½Lï¿½ï¿½ï¿½ï¿½Ü¡I\n\n?? ï¿½ï¿½ï¿½ï¿½ï¿½G' + p.rating + '/5\n?? ï¿½ï¿½ï¿½ï¿½G' + p.price.toLocaleString('zh-TW') + ' ï¿½ï¿½\n\nï¿½uï¿½Iï¿½G' + p.pros.slice(0,3).join('ï¿½B') + '\n\n?? ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½sï¿½ï¿½\n\n#ï¿½nï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ #' + p.category
   ],
   twitter: [
-    (p) => '? ' + p.name + '\n\n' + p.rating + '? | ' + p.price.toLocaleString('zh-TW') + ' ¤¸\n\n' + p.metaDescription.substring(0, 80) + '...\n\n#µû´ú #±ÀÂË',
-    (p) => '­è­è§¹¦¨ ' + p.name + ' ªºµû´ú\n\n' + p.pros[0] + ' ¬O³ÌÅý¤HÅåÆAªº¯SÂI\n\n§¹¾ãµû´ú ¡÷\n\n#3C #µû´ú'
+    (p) => '? ' + p.name + '\n\n' + p.rating + '? | ' + p.price.toLocaleString('zh-TW') + ' ï¿½ï¿½\n\n' + p.metaDescription.substring(0, 80) + '...\n\n#ï¿½ï¿½ï¿½ï¿½ #ï¿½ï¿½ï¿½ï¿½',
+    (p) => 'ï¿½ï¿½è§¹ï¿½ï¿½ ' + p.name + ' ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½\n\n' + p.pros[0] + ' ï¿½Oï¿½ï¿½ï¿½ï¿½ï¿½Hï¿½ï¿½ï¿½Aï¿½ï¿½ï¿½Sï¿½I\n\nï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½\n\n#3C #ï¿½ï¿½ï¿½ï¿½'
   ],
   instagram: [
-    (p) => '?? ¶}½cµû´ú¡G' + p.name + '\n\n? ' + p.rating + ' Áû¬P±ÀÂË\n?? ' + p.price.toLocaleString('zh-TW') + ' ¤¸\n\n' + p.features.slice(0,3).map((f,i) => (i+1) + '. ' + f).join('\n') + '\n\n?? ³sµ²¦b bio\n\n#' + p.category + ' #¶}½c #µû´ú #±ÀÂË #¦nª«¤À¨É #' + p.name.split(' ')[0]
-  ]
-};
-
-async function postToSocial(products) {
-  console.log('=== Starting Social Media Posting ===');
-  const today = new Date().toISOString().split('T')[0];
-  const shuffled = [...products.PRODUCT_DATABASE].sort(() => Math.random() - 0.5);
-  const todaysProducts = shuffled.slice(0, 3);
-  
-  let analytics = {};
-  try { analytics = JSON.parse(fs.readFileSync(TRACKING_FILE, 'utf-8')); }
-  catch (e) { analytics = { totalPosts: 0, totalClicks: 0, posts: [], clicks: [] }; }
-  
-  let posts = [];
-  try { posts = JSON.parse(fs.readFileSync(POSTS_FILE, 'utf-8')); }
-  catch (e) { posts = []; }
-  
-  for (const product of todaysProducts) {
-    const slug = product.name.replace(/[^a-zA-Z0-9]/g, '-').toLowerCase();
+    (p) => '?? ï¿½}ï¿½cï¿½ï¿½ï¿½ï¿½ï¿½G' + p.name + '\n\n? ' + p.rating + ' ï¿½è¡ŒéŠ·è¯ç›Ÿ2/[^a-zA-Z0-9]/g, '-').toLowerCase();
     const platformPosts = {};
     
     ['facebook', 'twitter', 'instagram'].forEach(platform => {

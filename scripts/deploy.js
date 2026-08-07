@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 
-const PROJECT = 'C:/Users/user/Documents/ChatGPT/¦æ¾PÁp·ù2/affiliate-automation';
+const PROJECT = 'C:/Users/user/Documents/ChatGPT/è¡ŒéŠ·è¯ç›Ÿ2/affiliate-automation';
 const NODE_BIN = 'C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe';
 
 function log(msg) {
