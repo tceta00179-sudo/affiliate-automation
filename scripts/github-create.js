@@ -3,14 +3,14 @@ const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 
-const PROJECT = 'C:/Users/user/Documents/ChatGPT/¦æ¾PÁp·ù2/affiliate-automation';
+const PROJECT = 'C:/Users/user/Documents/ChatGPT/è¡ŒéŠ·è¯ç›Ÿ2/affiliate-automation';
 const LOG_FILE = path.join(PROJECT, 'data', 'browser.log');
 const GIT_EXE = 'C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/git/cmd/git.exe';
 
 function log(msg) {
   const line = '[' + new Date().toISOString() + '] ' + msg;
   console.log(line);
-  fs.appendFileSync(LOG_FILE, line + '\\n');
+  fs.appendFileSync(LOG_FILE, line + '\n');
 }
 
 async function main() {
